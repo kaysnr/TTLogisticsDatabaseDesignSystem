@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane styleClass="root-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.ttlogisticsdatabasedesignsystem.SignUpController"
+            prefWidth="900.0" prefHeight="600.0">
+
+    <!-- Left Illustration (Narrower) -->
+    <left>
+        <StackPane styleClass="illustration-pane" prefWidth="280.0">
+            <children>
+                <Rectangle styleClass="illustration-background"/>
+                <VBox alignment="CENTER" spacing="6.0" styleClass="logo-container">
+                    <children>
+                        <Label styleClass="logo-title" text="TT LOGISTICS">
+                            <font><Font name="System Bold" size="20.0" /></font>
+                        </Label>
+                        <Label styleClass="logo-subtitle" text="Fleet Management">
+                            <font><Font size="10.0" /></font>
+                        </Label>
+                    </children>
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                </VBox>
+            </children>
+        </StackPane>
+    </left>
+
+    <!-- Right Sign-Up Form (Compact) -->
+    <right>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent;" hbarPolicy="NEVER">
+            <content>
+                <VBox alignment="TOP_CENTER" prefWidth="620.0" spacing="10.0" styleClass="form-container">
+                    <padding>
+                        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                    </padding>
+
+                    <!-- Title Section -->
+                    <VBox alignment="CENTER_LEFT" spacing="2.0">
+                        <children>
+                            <Label styleClass="welcome-text" text="Create account">
+                                <font><Font size="11.0" /></font>
+                            </Label>
+                            <Label styleClass="title-text" text="Sign Up">
+                                <font><Font name="System Bold" size="22.0" /></font>
+                            </Label>
+                            <Label styleClass="subtitle-text" text="Join TT Logistics today" wrapText="true">
+                                <font><Font size="10.0" /></font>
+                            </Label>
+                        </children>
+                        <padding><Insets top="5.0" bottom="5.0"/></padding>
+                    </VBox>
+
+                    <!-- Form Fields Grid -->
+                    <VBox spacing="8.0">
+                        <children>
+                            <!-- Row 1: Full Name -->
+                            <VBox spacing="2.0">
+                                <Label styleClass="field-label" text="Full Name *">
+                                    <font><Font size="10.0"/></font>
+                                </Label>
+                                <TextField fx:id="fullNameField" promptText="Enter full name" styleClass="text-field"/>
+                            </VBox>
+
+                            <!-- Row 2: Email & Username -->
+                            <HBox spacing="10.0">
+                                <children>
+                                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Email *">
+                                            <font><Font size="10.0"/></font>
+                                        </Label>
+                                        <TextField fx:id="emailField" promptText="Email address" styleClass="text-field"/>
+                                    </VBox>
+                                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Username *">
+                                            <font><Font size="10.0"/></font>
+                                        </Label>
+                                        <TextField fx:id="usernameField" promptText="Username" styleClass="text-field"/>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                            <!-- Row 3: Password & Confirm -->
+                            <HBox spacing="10.0">
+                                <children>
+                                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Password *">
+                                            <font><Font size="10.0"/></font>
+                                        </Label>
+                                        <PasswordField fx:id="passwordField" promptText="Password" styleClass="password-field"/>
+                                    </VBox>
+                                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Confirm *">
+                                            <font><Font size="10.0"/></font>
+                                        </Label>
+                                        <PasswordField fx:id="confirmPasswordField" promptText="Confirm" styleClass="password-field"/>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                            <!-- Row 4: Phone & DOB -->
+                            <HBox spacing="10.0">
+                                <children>
+                                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Phone">
+                                            <font><Font size="10.0"/></font>
+                                        </Label>
+                                        <TextField fx:id="phoneField" promptText="Phone number" styleClass="text-field"/>
+                                    </VBox>
+                                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Date of Birth">
+                                            <font><Font size="10.0"/></font>
+                                        </Label>
+                                        <DatePicker fx:id="dobField" promptText="Select date" styleClass="date-picker"/>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                            <!-- Row 5: Address -->
+                            <VBox spacing="2.0">
+                                <Label styleClass="field-label" text="Address">
+                                    <font><Font size="10.0"/></font>
+                                </Label>
+                                <TextField fx:id="addressField" promptText="Enter address" styleClass="text-field"/>
+                            </VBox>
+
+                            <!-- Row 6: Role -->
+                            <VBox spacing="2.0">
+                                <Label styleClass="field-label" text="Role *">
+                                    <font><Font size="10.0"/></font>
+                                </Label>
+                                <ComboBox fx:id="roleComboBox" prefWidth="200.0" styleClass="combo-box">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Full-Time Driver"/>
+                                            <String fx:value="Contract Driver"/>
+                                            <String fx:value="Fleet Manager"/>
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+                            </VBox>
+
+                            <!-- Error Message -->
+                            <Label fx:id="errorMessageLabel" styleClass="error-label" visible="false" wrapText="true">
+                                <font><Font size="10.0"/></font>
+                            </Label>
+
+                            <!-- Submit Button -->
+                            <Button fx:id="signUpButton" mnemonicParsing="false" onAction="#handleSignUp"
+                                    prefHeight="32.0" prefWidth="140.0" styleClass="login-button" text="Create Account">
+                                <font><Font name="System Bold" size="11.0"/></font>
+                            </Button>
+
+                        </children>
+                        <padding><Insets top="5.0"/></padding>
+                    </VBox>
+
+                    <!-- Sign In Link -->
+                    <VBox alignment="CENTER" spacing="4.0">
+                        <children>
+                            <Label styleClass="footer-text" text="Already have an account?">
+                                <font><Font size="10.0"/></font>
+                            </Label>
+                            <Hyperlink onAction="#handleSignIn" styleClass="signup-link" text="Sign in">
+                                <font><Font size="11.0"/></font>
+                            </Hyperlink>
+                        </children>
+                        <padding><Insets top="10.0"/></padding>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </right>
+</BorderPane>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.ttlogisticsdatabasedesignsystem.ReportsController"
+            styleClass="root-pane">
+
+    <!-- Top Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="top-bar" prefHeight="70.0">
+            <children>
+                <Label text="TT LOGISTICS" styleClass="app-title">
+                    <font><Font name="System Bold" size="24.0"/></font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" text="Welcome, User" styleClass="user-label"/>
+                <Button text="Logout" onAction="#handleLogout" styleClass="logout-button"/>
+            </children>
+            <padding><Insets left="30.0" right="30.0"/></padding>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="10.0" styleClass="sidebar" prefWidth="250.0">
+            <padding><Insets top="30.0" left="15.0" right="15.0" bottom="30.0"/></padding>
+            <children>
+                <Button text="Dashboard" onAction="#handleDashboard" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Button text="Vehicle Management" onAction="#handleVehicleManagement" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Button text="Driver Management" onAction="#handleDriverManagement" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Button text="Trip Management" onAction="#handleTripManagement" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Button text="Reports" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button active-button"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Settings" onAction="#handleSettings" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+            </children>
+        </VBox>
+    </left>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="20.0" styleClass="main-content">
+                    <padding><Insets top="30.0" right="30.0" bottom="30.0" left="30.0"/></padding>
+
+                    <!-- Header -->
+                    <HBox alignment="CENTER_LEFT" spacing="20.0">
+                        <children>
+                            <Label text="Reports &amp; Analytics" styleClass="page-title">
+                                <font><Font name="System Bold" size="28.0"/></font>
+                            </Label>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Export Report" onAction="#handleExport" styleClass="primary-button"/>
+                        </children>
+                    </HBox>
+
+                    <!-- Report Filters -->
+                    <HBox spacing="15.0" alignment="CENTER_LEFT">
+                        <children>
+                            <ComboBox fx:id="reportTypeComboBox" promptText="Select Report Type" prefWidth="250.0" styleClass="combo-box"/>
+                            <DatePicker fx:id="fromDatePicker" promptText="From Date" prefWidth="150.0" styleClass="date-picker"/>
+                            <DatePicker fx:id="toDatePicker" promptText="To Date" prefWidth="150.0" styleClass="date-picker"/>
+                            <Button text="Generate Report" onAction="#handleGenerateReport" styleClass="secondary-button"/>
+                        </children>
+                    </HBox>
+
+                    <!-- Statistics Cards -->
+                    <HBox spacing="20.0">
+                        <children>
+                            <VBox styleClass="stat-card" prefWidth="250.0" prefHeight="120.0">
+                                <children>
+                                    <Label text="Total Trips" styleClass="stat-label"/>
+                                    <Label fx:id="totalTripsLabel" text="0" styleClass="stat-value">
+                                        <font><Font name="System Bold" size="32.0"/></font>
+                                    </Label>
+                                </children>
+                                <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                            </VBox>
+
+                            <VBox styleClass="stat-card" prefWidth="250.0" prefHeight="120.0">
+                                <children>
+                                    <Label text="Completed Trips" styleClass="stat-label"/>
+                                    <Label fx:id="completedTripsLabel" text="0" styleClass="stat-value">
+                                        <font><Font name="System Bold" size="32.0"/></font>
+                                    </Label>
+                                </children>
+                                <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                            </VBox>
+
+                            <VBox styleClass="stat-card" prefWidth="250.0" prefHeight="120.0">
+                                <children>
+                                    <Label text="Total Distance" styleClass="stat-label"/>
+                                    <Label fx:id="totalDistanceLabel" text="0 km" styleClass="stat-value">
+                                        <font><Font name="System Bold" size="32.0"/></font>
+                                    </Label>
+                                </children>
+                                <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                            </VBox>
+
+                            <VBox styleClass="stat-card" prefWidth="250.0" prefHeight="120.0">
+                                <children>
+                                    <Label text="Total Revenue" styleClass="stat-label"/>
+                                    <Label fx:id="totalRevenueLabel" text="M 0" styleClass="stat-value">
+                                        <font><Font name="System Bold" size="32.0"/></font>
+                                    </Label>
+                                </children>
+                                <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                            </VBox>
+                        </children>
+                    </HBox>
+
+                    <!-- Charts Row 1 -->
+                    <HBox spacing="20.0">
+                        <children>
+                            <VBox styleClass="content-card" HBox.hgrow="ALWAYS">
+                                <children>
+                                    <Label text="Vehicle Status Distribution" styleClass="section-title">
+                                        <font><Font name="System Bold" size="16.0"/></font>
+                                    </Label>
+                                    <PieChart fx:id="vehicleStatusChart" prefHeight="300.0"/>
+                                </children>
+                                <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/></padding>
+                            </VBox>
+
+                            <VBox styleClass="content-card" HBox.hgrow="ALWAYS">
+                                <children>
+                                    <Label text="Monthly Trips" styleClass="section-title">
+                                        <font><Font name="System Bold" size="16.0"/></font>
+                                    </Label>
+                                    <BarChart fx:id="monthlyTripsChart" prefHeight="300.0">
+                                        <xAxis>
+                                            <CategoryAxis label="Month"/>
+                                        </xAxis>
+                                        <yAxis>
+                                            <NumberAxis label="Number of Trips"/>
+                                        </yAxis>
+                                    </BarChart>
+                                </children>
+                                <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/></padding>
+                            </VBox>
+                        </children>
+                    </HBox>
+
+                    <!-- Charts Row 2 -->
+                    <VBox styleClass="content-card">
+                        <children>
+                            <Label text="Performance Trends (Last 14 Days)" styleClass="section-title">
+                                <font><Font name="System Bold" size="16.0"/></font>
+                            </Label>
+                            <LineChart fx:id="performanceChart" prefHeight="300.0">
+                                <xAxis>
+                                    <CategoryAxis label="Date"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis label="Number of Trips"/>
+                                </yAxis>
+                            </LineChart>
+                        </children>
+                        <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/></padding>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

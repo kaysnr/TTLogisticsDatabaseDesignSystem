@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane styleClass="root-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.ttlogisticsdatabasedesignsystem.MainMenuController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="70.0" spacing="20.0" styleClass="top-bar">
+            <children>
+                <Label styleClass="app-title" text="TT LOGISTICS">
+                    <font><Font name="System Bold" size="24.0" /></font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="userLabel" styleClass="user-label" text="Welcome, User" />
+                <Button onAction="#handleLogout" styleClass="logout-button" text="Logout" />
+            </children>
+            <padding><Insets left="30.0" right="30.0" /></padding>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="250.0" spacing="10.0" styleClass="sidebar">
+            <padding><Insets bottom="30.0" left="15.0" right="15.0" top="30.0" /></padding>
+            <children>
+                <Button onAction="#handleDashboard" prefHeight="45.0" prefWidth="220.0" styleClass="sidebar-button active-button" text="Dashboard" />
+                <Button onAction="#handleVehicleManagement" prefHeight="45.0" prefWidth="220.0" styleClass="sidebar-button" text="Vehicle Management" />
+                <Button onAction="#handleDriverManagement" prefHeight="45.0" prefWidth="220.0" styleClass="sidebar-button" text="Driver Management" />
+                <Button onAction="#handleTripManagement" prefHeight="45.0" prefWidth="220.0" styleClass="sidebar-button" text="Trip Management" />
+                <Button onAction="#handleReports" prefHeight="45.0" prefWidth="220.0" styleClass="sidebar-button" text="Reports" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button onAction="#handleSettings" prefHeight="45.0" prefWidth="220.0" styleClass="sidebar-button" text="Settings" />
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20.0" styleClass="main-content">
+            <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+
+            <Label styleClass="page-title" text="Dashboard">
+                <font><Font name="System Bold" size="28.0" /></font>
+            </Label>
+
+            <!-- Statistics Cards -->
+            <HBox spacing="20.0">
+                <children>
+                    <VBox prefHeight="120.0" prefWidth="250.0" styleClass="stat-card">
+                        <children>
+                            <Label styleClass="stat-label" text="Total Vehicles" />
+                            <Label fx:id="totalVehiclesLabel" styleClass="stat-value" text="0">
+                                <font><Font name="System Bold" size="32.0" /></font>
+                            </Label>
+                        </children>
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                    </VBox>
+
+                    <VBox prefHeight="120.0" prefWidth="250.0" styleClass="stat-card">
+                        <children>
+                            <Label styleClass="stat-label" text="Active Drivers" />
+                            <Label fx:id="activeDriversLabel" styleClass="stat-value" text="0">
+                                <font><Font name="System Bold" size="32.0" /></font>
+                            </Label>
+                        </children>
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                    </VBox>
+
+                    <VBox prefHeight="120.0" prefWidth="250.0" styleClass="stat-card">
+                        <children>
+                            <Label styleClass="stat-label" text="Active Trips" />
+                            <Label fx:id="activeTripsLabel" styleClass="stat-value" text="0">
+                                <font><Font name="System Bold" size="32.0" /></font>
+                            </Label>
+                        </children>
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                    </VBox>
+
+                    <VBox prefHeight="120.0" prefWidth="250.0" styleClass="stat-card">
+                        <children>
+                            <Label styleClass="stat-label" text="Completed Trips" />
+                            <Label fx:id="completedTripsLabel" styleClass="stat-value" text="0">
+                                <font><Font name="System Bold" size="32.0" /></font>
+                            </Label>
+                        </children>
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                    </VBox>
+                </children>
+            </HBox>
+
+            <!-- 🔥 Recent Activity Section - UPDATED -->
+            <VBox styleClass="content-card" VBox.vgrow="ALWAYS">
+                <children>
+                    <Label styleClass="section-title" text="Recent Activity">
+                        <font><Font name="System Bold" size="18.0" /></font>
+                    </Label>
+                    <!-- 🔥 ListView for dynamic activity feed -->
+                    <ListView fx:id="activityListView" styleClass="activity-list" prefHeight="200.0"/>
+                </children>
+                <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>

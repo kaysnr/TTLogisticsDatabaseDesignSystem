@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.ttlogisticsdatabasedesignsystem.DriverManagementController"
+            styleClass="root-pane">
+
+    <!-- Top Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="top-bar" prefHeight="70.0">
+            <children>
+                <Label text="TT LOGISTICS" styleClass="app-title">
+                    <font><Font name="System Bold" size="24.0"/></font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" text="Welcome, User" styleClass="user-label"/>
+                <Button text="Logout" onAction="#handleLogout" styleClass="logout-button"/>
+            </children>
+            <padding><Insets left="30.0" right="30.0"/></padding>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="10.0" styleClass="sidebar" prefWidth="250.0">
+            <padding><Insets top="30.0" left="15.0" right="15.0" bottom="30.0"/></padding>
+            <children>
+                <Button text="Dashboard" onAction="#handleDashboard" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Button text="Vehicle Management" onAction="#handleVehicleManagement" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Button text="Driver Management" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button active-button"/>
+                <Button text="Trip Management" onAction="#handleTripManagement" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Button text="Reports" onAction="#handleReports" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Settings" onAction="#handleSettings" prefWidth="220.0" prefHeight="45.0" styleClass="sidebar-button"/>
+            </children>
+        </VBox>
+    </left>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="20.0" styleClass="main-content">
+            <padding><Insets top="30.0" right="30.0" bottom="30.0" left="30.0"/></padding>
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <children>
+                    <Label text="Driver Management" styleClass="page-title">
+                        <font><Font name="System Bold" size="28.0"/></font>
+                    </Label>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="addDriverButton" text="Add Driver" onAction="#handleAddDriver" styleClass="primary-button"/>
+                </children>
+            </HBox>
+
+            <!-- Filters -->
+            <HBox spacing="15.0" alignment="CENTER_LEFT">
+                <children>
+                    <TextField fx:id="searchField" promptText="Search drivers..." prefWidth="300.0" styleClass="text-field"/>
+                    <ComboBox fx:id="roleComboBox" promptText="Filter by Role" prefWidth="200.0" styleClass="combo-box"/>
+                    <ComboBox fx:id="statusComboBox" promptText="Filter by Status" prefWidth="200.0" styleClass="combo-box"/>
+                </children>
+            </HBox>
+
+            <!-- Table -->
+            <VBox VBox.vgrow="ALWAYS" styleClass="content-card">
+                <children>
+                    <TableView fx:id="driversTable" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60.0"/>
+                            <TableColumn fx:id="colName" text="Full Name" prefWidth="150.0"/>
+                            <TableColumn fx:id="colPhone" text="Phone" prefWidth="120.0"/>
+                            <TableColumn fx:id="colEmail" text="Email" prefWidth="180.0"/>
+                            <TableColumn fx:id="colRole" text="Role" prefWidth="140.0"/>
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="100.0"/>
+                            <TableColumn fx:id="colActions" text="Actions" prefWidth="140.0"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </children>
+                <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>
